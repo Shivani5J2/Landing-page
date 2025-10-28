@@ -1,0 +1,318 @@
+/* GLOBAL RESET: ESSENTIAL FOR CLEAN LAYOUT */
+* {
+    /* The most important line to prevent overlaps! 
+       Padding and border are included inside the element's width/height. */
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: #3D5A80; /* Dark Blue */
+    line-height: 1.6;
+    background-color: #E0FBFC; /* Light Blue/Cyan for a fresh, clean feel */
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    color: #293241; /* Very Dark Blue */
+    margin-bottom: 0.5em; /* Space below headers */
+}
+
+/* SECTION PADDING: Essential for consistent vertical spacing */
+section {
+    padding: 60px 5%; /* Top/Bottom padding and horizontal padding */
+    text-align: center;
+}
+
+/* --- */
+
+/* 1. HEADER (FLEXBOX DEMO) */
+.main-header {
+    background-color: #98C1D9; /* Medium Blue */
+    padding: 20px 5%;
+    /* Use Flexbox to align logo and nav horizontally */
+    display: flex;
+    justify-content: space-between; /* Puts space between the logo and the nav */
+    align-items: center; /* Vertically centers the items */
+    position: sticky; /* Keeps the header visible when scrolling */
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex; /* Makes the navigation links align horizontally */
+}
+
+.main-nav li a {
+    text-decoration: none;
+    color: #293241;
+    margin-left: 20px;
+    font-weight: 400;
+    transition: color 0.3s;
+}
+
+.main-nav li a:hover {
+    color: #EE6C4D; /* Coral on hover */
+}
+
+/* --- */
+
+/* 2. HERO SECTION */
+.hero-section {
+    /* Use a solid color or gradient here as background if no image is desired */
+    background-color: #EE6C4D; /* Use the accent color for a bold hero */
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+    padding: 100px 5%;
+    height: 70vh; /* Viewport Height for a prominent hero */
+    display: flex; /* Use Flexbox to center the content */
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-content {
+    /* Slightly lighter background for contrast against the hero's main color */
+    background-color: rgba(255, 255, 255, 0.2); 
+    padding: 30px;
+    border-radius: 8px;
+    max-width: 700px;
+}
+
+.hero-content h2 {
+    font-size: 3em;
+    color: #FFFCF2;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 25px;
+}
+
+.cta-button {
+    display: inline-block;
+    background-color: #293241; /* Darker CTA color for contrast */
+    color: #fff;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.cta-button:hover {
+    background-color: #3D5A80;
+    transform: translateY(-2px);
+}
+
+/* --- */
+
+/* 3. FEATURES SECTION (CSS GRID DEMO) */
+.features-section {
+    background-color: #FFFCF2; /* Creamy White */
+}
+
+.features-grid {
+    /* Use CSS Grid to create 3 equal columns */
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 1fr = 1 fraction of available space */
+    gap: 30px; /* Space between the columns! Prevents overlap. */
+    max-width: 1200px;
+    margin: 30px auto 0; /* Centers the grid and adds margin below the header */
+}
+
+.feature-box {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.feature-box:hover {
+    transform: translateY(-5px);
+}
+
+.feature-box .icon {
+    font-size: 2.5em;
+    color: #EE6C4D;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* --- */
+
+/* 4. PRODUCT SHOWCASE (FLEXBOX DEMO 2) */
+.products-section {
+    background-color: #E0FBFC;
+}
+
+.product-showcase {
+    /* Use Flexbox for a flexible row of product cards */
+    display: flex;
+    justify-content: space-around; /* Distributes items evenly */
+    flex-wrap: wrap; /* Allows cards to wrap onto the next line on small screens */
+    gap: 20px; /* Space between cards! */
+    max-width: 1200px;
+    margin: 30px auto 0;
+}
+
+.product-card {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: calc(33% - 20px); /* Sets the width for 3 cards per row */
+    text-align: left;
+    transition: box-shadow 0.3s;
+    /* Use margin-bottom to ensure spacing from the next section */
+    margin-bottom: 20px; 
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px; /* Fixed height for image consistency */
+    object-fit: cover; /* Ensures image fills the space without distortion */
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+.btn-product {
+    display: inline-block;
+    background-color: #3D5A80;
+    color: #fff;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.btn-product:hover {
+    background-color: #4C6E97;
+}
+
+/* --- */
+
+/* 5. CONTACT FORM */
+.contact-section {
+    background-color: #293241;
+    color: #FFFCF2;
+    padding: 60px 5%;
+}
+
+.contact-section h3 {
+    color: #FFFCF2;
+}
+
+.contact-form {
+    display: flex;
+    justify-content: center;
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.contact-form input[type="email"] {
+    padding: 12px;
+    border: 2px solid #98C1D9;
+    border-radius: 5px 0 0 5px;
+    flex-grow: 1;
+    font-size: 1em;
+}
+
+.contact-form .cta-button {
+    border-radius: 0 5px 5px 0;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+}
+
+/* --- */
+
+/* 6. FOOTER */
+footer {
+    background-color: #3D5A80;
+    color: #FFFCF2;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+}
+
+.social-links a {
+    color: #98C1D9;
+    text-decoration: none;
+    margin-left: 15px;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #fff;
+}
+
+/* --- */
+
+/* RESPONSIVENESS (Media Query) */
+/* This section ensures the design looks good on smaller screens (like phones) */
+@media (max-width: 768px) {
+    
+    /* Features Section */
+    .features-grid {
+        /* Changes from 3 columns to 1 column */
+        grid-template-columns: 1fr; 
+    }
+
+    /* Product Section */
+    .product-card {
+        /* Makes each product card take up the full width */
+        width: 100%; 
+    }
+
+    /* Header */
+    .main-header {
+        flex-direction: column; /* Stacks the logo and nav vertically */
+        text-align: center;
+    }
+    .main-nav ul {
+        margin-top: 15px;
+        flex-direction: column;
+    }
+    .main-nav li a {
+        display: block;
+        margin: 5px 0;
+    }
+
+    .hero-content h2 {
+        font-size: 2em;
+    }
+    
+    /* Contact Form adjustment */
+    .contact-form {
+        flex-direction: column;
+    }
+
+    .contact-form input[type="email"], 
+    .contact-form .cta-button {
+        border-radius: 5px;
+        margin: 5px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+    footer p {
+        margin-bottom: 10px;
+    }
+}
